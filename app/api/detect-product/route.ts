@@ -29,7 +29,8 @@ Respondé SOLAMENTE con un JSON válido con esta estructura exacta:
 {
   "name": "nombre del producto (breve y preciso, ej: 'Bicicleta Mountain Bike 26\\"')",
   "description": "descripción corta con características relevantes: marca, modelo, color, tamaño, material, etc.",
-  "category_suggestion": "categoría sugerida (ej: Bicicletas, Juguetes, Electrónica, Ropa, Herramientas, Alimentos, etc.)"
+  "category_suggestion": "categoría sugerida (ej: Bicicletas, Juguetes, Electrónica, Ropa, Herramientas, Alimentos, etc.)",
+  "barcode": "número exacto del código de barras si es visible y legible en la imagen, o null si no hay ninguno visible"
 }
 Si no podés identificar claramente el producto, usá valores genéricos pero razonables.
 No incluyas texto antes ni después del JSON.`,
@@ -53,6 +54,7 @@ No incluyas texto antes ni después del JSON.`,
       name: string
       description: string
       category_suggestion: string
+      barcode: string | null
     }
     return NextResponse.json(result)
   } catch (error) {

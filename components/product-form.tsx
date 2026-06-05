@@ -75,11 +75,12 @@ export function ProductForm({ product, categories }: ProductFormProps) {
   function handleDetect(detected: DetectedProduct) {
     setName(detected.name)
     setDescription(detected.description)
+    if (detected.barcode) setBarcode(detected.barcode)
     setShowCamera(false)
-    toast.success(
-      `Producto detectado${detected.category_suggestion ? ` · Categoría sugerida: ${detected.category_suggestion}` : ''}`,
-      { duration: 5000 }
-    )
+    const parts = []
+    if (detected.category_suggestion) parts.push(`Categoría sugerida: ${detected.category_suggestion}`)
+    if (detected.barcode) parts.push(`Código: ${detected.barcode}`)
+    toast.success(`Producto detectado${parts.length ? ` · ${parts.join(' · ')}` : ''}`, { duration: 5000 })
   }
 
   return (

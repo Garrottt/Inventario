@@ -9,6 +9,7 @@ export interface DetectedProduct {
   name: string
   description: string
   category_suggestion: string
+  barcode: string | null
 }
 
 interface ProductCameraDetectorProps {
