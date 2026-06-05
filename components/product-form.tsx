@@ -155,10 +155,10 @@ export function ProductForm({ product, categories }: ProductFormProps) {
         </div>
 
         <div className="flex items-center gap-3 pt-2">
-          <Button disabled={isPending}>
+          <Button type="submit" disabled={isPending}>
             {isPending ? 'Guardando...' : product ? 'Actualizar' : 'Crear producto'}
           </Button>
-          <Button variant="outline" onClick={() => router.back()} disabled={isPending}>
+          <Button type="button" variant="outline" onClick={() => router.back()} disabled={isPending}>
             Cancelar
           </Button>
           {product && (
