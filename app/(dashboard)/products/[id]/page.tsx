@@ -57,7 +57,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
         )}
       </header>
 
-      <main className="p-6 space-y-6 max-w-3xl">
+      <main className="p-4 sm:p-6 space-y-6 max-w-3xl">
         <div className="grid sm:grid-cols-3 gap-4">
           <Card>
             <CardHeader className="pb-2">

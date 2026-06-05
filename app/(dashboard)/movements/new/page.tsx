@@ -32,7 +32,7 @@ export default async function NewMovementPage() {
         <Separator orientation="vertical" className="h-4 bg-border/60" />
         <h1 className="text-sm font-semibold text-foreground">Registrar movimiento</h1>
       </header>
-      <main className="p-6 max-w-lg">
+      <main className="p-4 sm:p-6 max-w-lg">
         <MovementForm products={products} />
       </main>
     </>

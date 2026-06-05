@@ -58,7 +58,7 @@ export default async function DashboardPage() {
         <h1 className="text-sm font-semibold text-foreground">Inicio</h1>
       </header>
 
-      <main className="p-6 space-y-6">
+      <main className="p-4 sm:p-6 space-y-6">
         {/* Stats */}
         <div className="grid gap-3 sm:grid-cols-3">
           {stats.map((s) => (

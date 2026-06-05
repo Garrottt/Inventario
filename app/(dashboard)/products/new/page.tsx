@@ -32,7 +32,7 @@ export default async function NewProductPage() {
         <Separator orientation="vertical" className="h-4 bg-border/60" />
         <h1 className="text-sm font-semibold text-foreground">Nuevo producto</h1>
       </header>
-      <main className="p-6 max-w-2xl">
+      <main className="p-4 sm:p-6 max-w-2xl">
         <ProductForm categories={categories} />
       </main>
     </>
