@@ -4,6 +4,7 @@ import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { createProduct, updateProduct, deleteProduct } from '@/lib/actions/products'
 import { BarcodeScanner } from '@/components/barcode-scanner'
+import { ProductCameraDetector, type DetectedProduct } from '@/components/product-camera-detector'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -16,7 +17,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { toast } from 'sonner'
-import { ScanLine, Trash2 } from 'lucide-react'
+import { ScanLine, Trash2, Camera } from 'lucide-react'
 import type { Category, Product } from '@/types'
 
 interface ProductFormProps {
@@ -28,8 +29,11 @@ export function ProductForm({ product, categories }: ProductFormProps) {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const [showScanner, setShowScanner] = useState(false)
+  const [showCamera, setShowCamera] = useState(false)
   const [barcode, setBarcode] = useState(product?.barcode ?? '')
   const [categoryId, setCategoryId] = useState(product?.category_id ?? '')
+  const [name, setName] = useState(product?.name ?? '')
+  const [description, setDescription] = useState(product?.description ?? '')
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -68,6 +72,16 @@ export function ProductForm({ product, categories }: ProductFormProps) {
     })
   }
 
+  function handleDetect(detected: DetectedProduct) {
+    setName(detected.name)
+    setDescription(detected.description)
+    setShowCamera(false)
+    toast.success(
+      `Producto detectado${detected.category_suggestion ? ` · Categoría sugerida: ${detected.category_suggestion}` : ''}`,
+      { duration: 5000 }
+    )
+  }
+
   return (
     <>
       {showScanner && (
@@ -76,12 +90,36 @@ export function ProductForm({ product, categories }: ProductFormProps) {
           onClose={() => setShowScanner(false)}
         />
       )}
+      {showCamera && (
+        <ProductCameraDetector
+          onDetect={handleDetect}
+          onClose={() => setShowCamera(false)}
+        />
+      )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid sm:grid-cols-2 gap-4">
           <div className="space-y-2">
             <Label htmlFor="name">Nombre *</Label>
-            <Input id="name" name="name" defaultValue={product?.name} required />
+            <div className="flex gap-2">
+              <Input
+                id="name"
+                name="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+                placeholder="Nombre del producto"
+              />
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                onClick={() => setShowCamera(true)}
+                title="Detectar con cámara"
+              >
+                <Camera className="h-4 w-4" />
+              </Button>
+            </div>
           </div>
           <div className="space-y-2">
             <Label htmlFor="category">Categoría</Label>
@@ -151,7 +189,13 @@ export function ProductForm({ product, categories }: ProductFormProps) {
 
         <div className="space-y-2">
           <Label htmlFor="description">Descripción</Label>
-          <Textarea id="description" name="description" rows={3} defaultValue={product?.description ?? ''} />
+          <Textarea
+            id="description"
+            name="description"
+            rows={3}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
         </div>
 
         <div className="flex items-center gap-3 pt-2">
