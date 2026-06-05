@@ -1,26 +1,139 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-sans: var(--font-jakarta);
+  --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, monospace;
+  --font-heading: var(--font-jakarta);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.85);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* === Superficies === */
+  --background:       oklch(0.984 0.004 86);   /* warm off-white */
+  --card:             oklch(1 0 0);             /* white cards on warm bg */
+  --popover:          oklch(1 0 0);
+  --muted:            oklch(0.960 0.005 86);
+
+  /* === Texto === */
+  --foreground:       oklch(0.179 0.011 56);   /* stone-900 cálido */
+  --card-foreground:  oklch(0.179 0.011 56);
+  --popover-foreground: oklch(0.179 0.011 56);
+  --muted-foreground: oklch(0.553 0.013 58);   /* stone-500 */
+  --secondary-foreground: oklch(0.350 0.011 56);
+
+  /* === Acento primario: ámbar === */
+  --primary:          oklch(0.693 0.158 63);   /* amber-600 */
+  --primary-foreground: oklch(1 0 0);
+
+  /* === Secundario === */
+  --secondary:        oklch(0.955 0.006 86);
+  --accent:           oklch(0.955 0.006 86);
+  --accent-foreground: oklch(0.350 0.011 56);
+
+  /* === Bordes e inputs === */
+  --border:           oklch(0.878 0.008 70);   /* warm stone-200 */
+  --input:            oklch(0.955 0.006 86);
+  --ring:             oklch(0.693 0.158 63 / 35%);
+
+  /* === Semánticos === */
+  --destructive:      oklch(0.577 0.245 27.325);
+
+  /* === Sidebar — mismo fondo que el body === */
+  --sidebar:                    oklch(0.984 0.004 86);
+  --sidebar-foreground:         oklch(0.179 0.011 56);
+  --sidebar-primary:            oklch(0.693 0.158 63);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent:             oklch(0.693 0.158 63 / 10%);
+  --sidebar-accent-foreground:  oklch(0.600 0.120 63);
+  --sidebar-border:             oklch(0.878 0.008 70);
+  --sidebar-ring:               oklch(0.693 0.158 63 / 35%);
+
+  /* === Radio === */
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background:       oklch(0.155 0.008 260);
+  --card:             oklch(0.200 0.008 260);
+  --popover:          oklch(0.200 0.008 260);
+  --muted:            oklch(0.240 0.008 260);
+  --foreground:       oklch(0.960 0.004 86);
+  --card-foreground:  oklch(0.960 0.004 86);
+  --popover-foreground: oklch(0.960 0.004 86);
+  --muted-foreground: oklch(0.600 0.010 260);
+  --primary:          oklch(0.740 0.158 63);
+  --primary-foreground: oklch(0.100 0.008 56);
+  --secondary:        oklch(0.260 0.008 260);
+  --secondary-foreground: oklch(0.960 0.004 86);
+  --accent:           oklch(0.260 0.008 260);
+  --accent-foreground: oklch(0.960 0.004 86);
+  --border:           oklch(1 0 0 / 10%);
+  --input:            oklch(1 0 0 / 8%);
+  --ring:             oklch(0.740 0.158 63 / 40%);
+  --destructive:      oklch(0.704 0.191 22.216);
+  --sidebar:                    oklch(0.155 0.008 260);
+  --sidebar-foreground:         oklch(0.960 0.004 86);
+  --sidebar-primary:            oklch(0.740 0.158 63);
+  --sidebar-primary-foreground: oklch(0.100 0.008 56);
+  --sidebar-accent:             oklch(0.740 0.158 63 / 12%);
+  --sidebar-accent-foreground:  oklch(0.740 0.158 63);
+  --sidebar-border:             oklch(1 0 0 / 10%);
+  --sidebar-ring:               oklch(0.740 0.158 63 / 40%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'liga' 1, 'calt' 1;
+  }
+  html {
+    @apply font-sans;
+  }
+  /* Números tabulares en toda la app */
+  .tabular-nums,
+  [data-slot="stat"],
+  td,
+  th {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
 }
