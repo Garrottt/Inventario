@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { createProduct, updateProduct, deleteProduct } from '@/lib/actions/products'
 import { BarcodeScanner } from '@/components/barcode-scanner'
 import { ProductCameraDetector, type DetectedProduct } from '@/components/product-camera-detector'
+import { BarcodeCameraDetector } from '@/components/barcode-camera-detector'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -17,7 +18,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { toast } from 'sonner'
-import { ScanLine, Trash2, Camera } from 'lucide-react'
+import { ScanLine, Trash2, Camera, ScanSearch } from 'lucide-react'
 import type { Category, Product } from '@/types'
 
 interface ProductFormProps {
@@ -30,6 +31,7 @@ export function ProductForm({ product, categories }: ProductFormProps) {
   const [isPending, startTransition] = useTransition()
   const [showScanner, setShowScanner] = useState(false)
   const [showCamera, setShowCamera] = useState(false)
+  const [showBarcodeCamera, setShowBarcodeCamera] = useState(false)
   const [barcode, setBarcode] = useState(product?.barcode ?? '')
   const [categoryId, setCategoryId] = useState(product?.category_id ?? '')
   const [name, setName] = useState(product?.name ?? '')
@@ -97,6 +99,12 @@ export function ProductForm({ product, categories }: ProductFormProps) {
           onClose={() => setShowCamera(false)}
         />
       )}
+      {showBarcodeCamera && (
+        <BarcodeCameraDetector
+          onDetect={(code) => { setBarcode(code); setShowBarcodeCamera(false) }}
+          onClose={() => setShowBarcodeCamera(false)}
+        />
+      )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid sm:grid-cols-2 gap-4">
@@ -161,6 +169,15 @@ export function ProductForm({ product, categories }: ProductFormProps) {
                 title="Escanear código"
               >
                 <ScanLine className="h-4 w-4" />
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                onClick={() => setShowBarcodeCamera(true)}
+                title="Detectar código con IA"
+              >
+                <ScanSearch className="h-4 w-4" />
               </Button>
             </div>
           </div>
